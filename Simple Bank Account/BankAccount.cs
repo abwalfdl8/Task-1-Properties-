@@ -13,7 +13,7 @@ namespace Simple_Bank_Account
            AccountNumber = accountNumber;
         }
 
-        public int AccountNumber { get; private set; }
+        public int AccountNumber { get; }
         public string HolderName { get; set; } = "";
         public double Balance { get; private set; }
 
@@ -31,7 +31,7 @@ namespace Simple_Bank_Account
 
         public bool Withdraw(double Amount)
         {
-            if(Balance >0 && Amount > 0 &&  Balance>= Amount )
+            if( Amount > 0 &&  Balance>= Amount )
             {
                 this.Balance -= Amount;
                 return true;

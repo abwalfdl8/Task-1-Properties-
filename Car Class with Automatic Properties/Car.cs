@@ -11,8 +11,8 @@ namespace Car_Class_with_Automatic_Properties
         public string Make { get; set; } = "";
         public string Model { get; set; } = "";
         public int Year { get; set; }
-        public double Mileage { get; set; }
-        public int Age { get; set; }
+        public double Mileage { get; private set; }
+        public int Age => DateTime.Now.Year -this.Year;
 
         public bool Drive(double distance)
         {
@@ -28,11 +28,7 @@ namespace Car_Class_with_Automatic_Properties
 
         }
 
-        public int CalculateCarAge(int year)
-        {
-            return DateTime.Now.Year - year;
-        }
-
+      
 
     }
 }

@@ -10,25 +10,15 @@ namespace Product_Inventory
     {
         private double _price ;
         private double _quantity ;
-        private bool _isAvailable;
-      
+       
 
         public string Name { get; set; } = "";
         public bool IsAvailable
         {
             get
             {
-                if (_quantity > 0)
-                {
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
+                return (_quantity > 0);
             }
-      
-
         }
         public double Price
         {
@@ -38,7 +28,7 @@ namespace Product_Inventory
             }
             set
             {
-               if(value > 0)
+               if(value >= 0)
                 {
                    _price = value;
                 }
@@ -77,17 +67,12 @@ namespace Product_Inventory
             if(newQuantity < 0)
             {
                 Console.WriteLine("Stock Can not Be Negitive");
-                
+                return;
             }
 
             _quantity = newQuantity;
 
         }
-
-
-
-
-
 
 
     }
